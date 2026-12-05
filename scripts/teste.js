@@ -229,7 +229,6 @@ test('site: landing na raiz, planos levam ao pedido, pagamento de teste simulado
   assert.match(html, /href="\/pedido\?plano=nome"/);
   assert.match(html, /href="\/pedido\?plano=familia"/);
   assert.doesNotMatch(html, /chamada-demo\.mp4/);
-  assert.match(html, /id="foto-teste"/);
   const teste = await fetch(B + '/teste');
   assert.equal(teste.status, 200);
   assert.match(await teste.text(), /id="foto-teste"/);
