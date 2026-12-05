@@ -1,0 +1,38 @@
+/* Movimento extra da landing (integração local, noel-backend), por cima da revisão 2733f3f do Codex.
+   Só complementa: a faixa, a entrada das seções e o celular flutuando já são do Codex.
+   Tudo obedece ao botão Ativar/Pausar movimento dele (body.motion-enabled / body.motion-paused). */
+
+/* poeira de estrelinhas caindo no topo */
+.poeira{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero-content{position:relative;z-index:2}
+
+/* celular vibrando e tocando (ao rolar e de tempos em tempos) */
+#phone-slot .phone.vibra{animation:vibra .9s linear}
+@keyframes vibra{
+  0%,100%{translate:0 0;rotate:0deg}
+  5%,25%,45%,65%,85%{translate:-3px 1px;rotate:-1.8deg}
+  15%,35%,55%,75%,95%{translate:3px -1px;rotate:1.8deg}
+}
+
+/* planos: brilho que acompanha o dedo/mouse e faixa no plano da família */
+.plan{position:relative;overflow:hidden}
+.plan::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#e5bb7826,transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.plan:hover::before{opacity:1}
+.plan.family::after{content:"Mais emocionante";position:absolute;top:24px;right:-48px;rotate:35deg;width:200px;text-align:center;background:var(--red);color:#fff;font:700 .62rem var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 0;box-shadow:0 6px 18px #0004}
+
+/* botões dos planos: cada um com um movimento */
+.plan-cta{position:relative;overflow:hidden;isolation:isolate}
+.plan:not(.family) .plan-cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff90,transparent);transform:skewX(-20deg);animation:brilho 3.2s 1s ease-in-out infinite;z-index:-1}
+@keyframes brilho{0%,60%{left:-60%}100%{left:130%}}
+.plan.family .plan-cta{animation:pulso 2.2s ease-in-out infinite}
+@keyframes pulso{0%,100%{box-shadow:0 9px 30px #0002,0 0 0 0 #e5bb7800}50%{box-shadow:0 9px 30px #0002,0 0 0 9px #e5bb7840}}
+.plan.family .plan-cta:hover{rotate:-1.5deg;scale:1.04}
+.faisca{position:fixed;left:0;top:0;pointer-events:none;z-index:50;color:#e5bb78;line-height:1;animation:faisca .8s ease-out forwards}
+@keyframes faisca{to{transform:translate(var(--fx),var(--fy)) scale(.2) rotate(180deg);opacity:0}}
+.onda-toque{position:absolute;border-radius:50%;background:#ffffff55;transform:translate(-50%,-50%) scale(0);animation:onda-t .6s ease-out forwards;pointer-events:none;z-index:-1}
+@keyframes onda-t{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+/* botão flutuante no celular */
+.flutua{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,160%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 12px 34px #0006;white-space:nowrap;text-decoration:none}
+.flutua.mostra{transform:translate(-50%,0)}
+@media(min-width:701px){.flutua{display:none}}

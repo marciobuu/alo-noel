@@ -1,0 +1,13 @@
+{
+  "name": "noel-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Alô, Noel! — backend e painel de pedidos (piloto, ambiente de teste)",
+  "main": "server.js",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node scripts/dados-ficticios.js",
+    "test": "node --test scripts/teste.js"
+  }
+}

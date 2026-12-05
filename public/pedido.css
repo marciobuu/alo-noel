@@ -1,0 +1,47 @@
+/* Página de pedido: segue o tema escuro da landing do Codex (/style.css, revisão 2733f3f) */
+.pedido{--ink:#173c31;--berry:#c33438;--linha:#d9cfb4;max-width:740px;padding:44px 0 70px;animation:enter-text .7s both}
+.pedido h1{font:clamp(2.6rem,6vw,3.8rem)/1.02 var(--serif);letter-spacing:-.06em;margin:12px 0 12px}
+.pedido h1 em{color:var(--gold)}
+.intro-ped{color:#d5dbc9;font-size:1.05rem;max-width:560px;margin-bottom:28px}
+.selo-teste{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.9rem;color:#c7d1bc}
+.selo-teste span{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#fff1c2;color:#7a5a00;border-radius:6px;padding:3px 8px}
+#form{display:grid;gap:18px}
+fieldset{border:1px solid #f2d9a338;background:#ffffff06;border-radius:18px;padding:20px 22px 22px;margin:0;display:grid;gap:14px}
+legend{font:1.4rem var(--serif);letter-spacing:-.03em;padding:0 8px;color:var(--gold)}
+label{display:grid;gap:6px;font-weight:600;font-size:.95rem;color:var(--cream)}
+.opc{font-weight:400;color:#b9c8b5;font-size:.85rem}
+.rot{font-weight:600;font-size:.95rem}
+#form input:not([type=radio]):not([type=checkbox]){font:inherit;font-weight:400;padding:13px 15px;border:1px solid #f2d9a340;border-radius:12px;background:#fff8e8;color:var(--ink);width:100%}
+#form input:focus{outline:3px solid var(--gold);outline-offset:1px}
+#form input[aria-invalid=true]{border-color:var(--red);background:#fff0ee;outline:2px solid var(--red)}
+.so-familia{display:grid;gap:8px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.planos{grid-template-columns:1fr 1fr}
+.planos legend{grid-column:1/-1}
+.plano{position:relative}
+.plano input{position:absolute;opacity:0;pointer-events:none}
+.plano span{display:grid;gap:4px;height:100%;border:1.5px solid #f2d9a338;border-radius:16px;padding:16px 18px;font-weight:400;cursor:pointer;background:#ffffff05;transition:transform .25s,box-shadow .25s,border-color .25s,background .25s}
+.plano span:hover{transform:translateY(-3px)}
+.plano b{font:1.6rem var(--serif);letter-spacing:-.03em;color:var(--cream)}
+.plano em{font-style:normal;color:var(--gold);font-weight:700;font-size:1.05rem}
+.plano small{color:#c7d1bc;font-size:.88rem;line-height:1.4}
+.plano input:checked+span{border-color:var(--gold);background:#e5bb7814;box-shadow:0 0 0 3px #e5bb7833;animation:escolhe .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes escolhe{0%{transform:scale(.97)}100%{transform:none}}
+.plano input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
+label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem;color:#d5dbc9}
+label.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#2dcc64}
+.resumo{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--deep);border:1px solid #f2d9a338;border-radius:18px;padding:14px 16px 14px 22px}
+.resumo .muted{display:block;font-size:.8rem;color:#b9c8b5}
+.resumo strong{font:2.2rem/1 var(--serif);color:var(--gold)}
+.erro{color:#ff9b95;font-weight:600;min-height:1.2em}
+.ok-cartao{background:#ffffff06;border:1px solid #f2d9a338;border-radius:22px;padding:32px 28px;display:grid;gap:16px;justify-items:start}
+.ok-icone{width:56px;height:56px;border-radius:50%;background:#2dcc64;color:#fff;display:grid;place-items:center;font-size:1.6rem;animation:ring-pulse 2s ease-out 3}
+.ok-cartao p{color:#d5dbc9}
+.pag-teste{width:100%;border:1.5px dashed #e5bb7880;background:#e5bb780d;border-radius:16px;padding:16px 18px;display:grid;gap:10px;justify-items:start}
+.pag-teste.pago{border-style:solid;border-color:#2dcc6480;background:#2dcc6414}
+.proximos{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:12px;counter-reset:p}
+.proximos li{display:grid;gap:2px;padding-left:42px;position:relative;counter-increment:p}
+.proximos li:before{content:counter(p);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:var(--serif)}
+.proximos li.feito:before{content:"✓";background:#2dcc64;border-color:#2dcc64;color:#fff}
+.proximos span{color:#b9c8b5;font-size:.9rem}
+@media(max-width:700px){.pedido{padding:28px 0 54px}.planos,.dupla{grid-template-columns:1fr}fieldset{padding:16px}.resumo{padding:12px 12px 12px 18px}}

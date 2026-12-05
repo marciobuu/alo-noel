@@ -1,0 +1,19 @@
+# Environment credentials
+.env
+.env.*
+!.env.example
+
+# Local runtime data, uploads, databases, demo output and logs
+/dados/
+/LINKS-DEMO.md
+*.sqlite
+*.sqlite-*
+*.log
+
+# Dependencies and machine-specific tooling
+node_modules/
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db

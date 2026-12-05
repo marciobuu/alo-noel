@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d26">
+<meta name="robots" content="noindex, nofollow">
+<title>Fazer pedido · Alô, Noel!</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/static/pedido.css?v=20261201e">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="star" viewBox="0 0 40 40"><path d="M20 0l4.1 15.9L40 20l-15.9 4.1L20 40l-4.1-15.9L0 20l15.9-4.1Z"/></symbol>
+</defs></svg>
+<header class="mast"><div class="nav-shell">
+  <a class="brand" href="/"><svg aria-hidden="true"><use href="#star"/></svg>Alô, Noel!</a>
+  <nav aria-label="Navegação"><a href="/#como">Como funciona</a><a href="/#planos">Planos</a></nav>
+</div></header>
+
+<main class="shell pedido">
+  <!-- formulário -->
+  <section id="etapa-form">
+    <p class="selo-teste"><span>Ambiente de teste</span> O pagamento é simulado e nenhum valor é cobrado.</p>
+    <h1>Fazer o <em>pedido</em></h1>
+    <p class="intro-ped">Conte para o Papai Noel quem vai atender. Quando o vídeo estiver pronto, você recebe o link da chamada pelo WhatsApp.</p>
+
+    <form id="form" novalidate>
+      <fieldset class="planos">
+        <legend>1. Escolha a surpresa</legend>
+        <label class="plano"><input type="radio" name="plano" value="nome"><span><b>Pelo nome</b><em>R$ 19,90</em><small>O Papai Noel fala o nome da criança na mensagem de Natal.</small></span></label>
+        <label class="plano"><input type="radio" name="plano" value="familia"><span><b>Do seu jeito</b><em>R$ 49,90</em><small>Além do nome, ele fala de até 3 coisas que a família contar.</small></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Quem vai atender</legend>
+        <label>Nome da criança <input name="nome_exibicao" maxlength="40" autocomplete="off" placeholder="Ex.: Miller" required></label>
+        <label><span>Como se fala <span class="opc">(opcional)</span></span><input name="pronuncia" maxlength="80" placeholder="Ex.: MÍ-ler"></label>
+        <div class="so-familia" hidden>
+          <p class="rot">O que o Papai Noel pode comentar <span class="opc">(1 a 3)</span></p>
+          <input name="d1" maxlength="200" placeholder="Ex.: Aprendeu a andar de bicicleta">
+          <input name="d2" maxlength="200" placeholder="Ex.: Tem um cachorro chamado Pipoca">
+          <input name="d3" maxlength="200" placeholder="Ex.: Quer ser bombeiro">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Para quem enviamos o link</legend>
+        <div class="dupla">
+          <label>Seu nome <input name="responsavel_nome" maxlength="80" autocomplete="name" required></label>
+          <label>WhatsApp <input name="responsavel_whatsapp" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-0000" required></label>
+        </div>
+        <label class="check"><input type="checkbox" name="aceite" required> <span id="aviso-link">Qualquer pessoa com o link da chamada poderá assistir ao vídeo e ouvir os detalhes que a família escolheu incluir.</span></label>
+      </fieldset>
+
+      <div class="resumo">
+        <div><span class="muted">Total</span><strong id="total">R$ 19,90</strong></div>
+        <button class="primary" type="submit" id="enviar">Fazer pedido</button>
+      </div>
+      <p class="erro" id="erro" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- confirmação -->
+  <section id="etapa-ok" hidden>
+    <div class="ok-cartao">
+      <div class="ok-icone" aria-hidden="true">✓</div>
+      <h1>Pedido <em>recebido!</em></h1>
+      <p>Pedido <strong id="ok-ref"></strong> · <span id="ok-plano"></span> · <strong id="ok-preco"></strong></p>
+
+      <div class="pag-teste pag-online" id="pag-online" hidden>
+        <p class="selo-teste"><span>Pix ou cartão</span> pagamento seguro pelo Mercado Pago</p>
+        <p id="online-texto">Falta só o pagamento. Você vai para a página do Mercado Pago e volta para cá no final.</p>
+        <button type="button" class="primary" id="pagar">Pagar agora</button>
+      </div>
+
+      <div class="pag-teste" id="pag-teste">
+        <p class="selo-teste"><span>Pagamento de teste</span></p>
+        <p id="pag-texto">Neste ambiente nada é cobrado. Toque abaixo para simular o pagamento.</p>
+        <button type="button" class="primary" id="simular">Simular pagamento</button>
+      </div>
+
+      <ol class="proximos">
+        <li><b>Pagamento</b><span id="passo-pag">aguardando</span></li>
+        <li><b>O Papai Noel grava o vídeo</b><span>a equipe confere nome e pronúncia</span></li>
+        <li><b>Você recebe o link pelo WhatsApp</b><span>a chamada tem endereço próprio e pode ser revista</span></li>
+      </ol>
+      <a class="secondary" href="/">Voltar ao início</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="shell"><a class="brand" href="/">Alô, Noel!</a><span>Uma surpresa de Natal, pelo nome.</span><a href="/">Voltar ao início</a></div></footer>
+<script src="/pixel.js"></script>
+<script src="/static/pedido.js?v=20261201e"></script>
+</body>
+</html>

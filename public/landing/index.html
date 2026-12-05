@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092b24">
+  <meta name="description" content="O Papai Noel está ligando. Uma surpresa de Natal pelo nome da criança, entregue em um link para atender e rever.">
+  <title>Alô, Noel! · O Papai Noel está ligando</title>
+  <link rel="preload" as="image" href="noel.webp">
+  <link rel="stylesheet" href="style.css?v=20261201e">
+  <script src="/pixel.js"></script>
+  <script src="app.js?v=20261201e" defer></script>
+  <link rel="stylesheet" href="anim.css?v=20261201e">
+  <script src="anim.js?v=20261201e" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="receiver" viewBox="0 0 24 24"><path d="M5.2 2.7c.8-.4 1.7-.1 2.1.6l2 3.7c.4.7.3 1.5-.3 2l-1.5 1.5c1.3 2.7 3.4 4.9 6.2 6.2l1.5-1.5c.5-.6 1.4-.7 2-.3l3.7 2c.8.4 1 1.4.6 2.1-.7 1.6-2.2 3.1-4.4 2.8C9.6 20.9 3.1 14.4 2.3 7c-.3-2.1 1.3-3.6 2.9-4.3Z"/></symbol>
+      <symbol id="star" viewBox="0 0 40 40"><path d="M20 0l4.1 15.9L40 20l-15.9 4.1L20 40l-4.1-15.9L0 20l15.9-4.1Z"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#inicio">Ir para o conteúdo</a>
+  <header class="mast">
+    <div class="nav-shell">
+      <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#star"/></svg>Alô, Noel!</a>
+      <nav aria-label="Navegação principal"><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="/pedido" class="pedir">Fazer pedido</a></nav>
+      <button id="motion" class="motion-toggle" type="button" aria-pressed="false">Pausar movimento</button>
+    </div>
+    <div class="nav-ribbon" aria-label="Navegação em movimento">
+      <div class="nav-track">
+        <div class="ribbon-set">
+          <a href="#inicio">Alô, Noel!</a><span aria-hidden="true">✦</span><a href="#como">Como funciona</a><span aria-hidden="true">✦</span><a href="#planos">Ver planos</a><span aria-hidden="true">✦</span><a href="/pedido">Fazer pedido</a><span aria-hidden="true">✦</span>
+        </div>
+        <div class="ribbon-set" aria-hidden="true">
+          <a href="#inicio" tabindex="-1">Alô, Noel!</a><span>✦</span><a href="#como" tabindex="-1">Como funciona</a><span>✦</span><a href="#planos" tabindex="-1">Ver planos</a><span>✦</span><a href="/pedido" tabindex="-1">Fazer pedido</a><span>✦</span>
+        </div>
+        <div class="ribbon-set" aria-hidden="true">
+          <a href="#inicio" tabindex="-1">Alô, Noel!</a><span>✦</span><a href="#como" tabindex="-1">Como funciona</a><span>✦</span><a href="#planos" tabindex="-1">Ver planos</a><span>✦</span><a href="/pedido" tabindex="-1">Fazer pedido</a><span>✦</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo" aria-hidden="true"><img src="noel.webp" alt="" fetchpriority="high"></div>
+      <div class="hero-glow" aria-hidden="true"></div><div class="snow" aria-hidden="true"></div>
+      <div class="hero-content shell">
+        <div class="intro">
+          <h1 id="hero-title"><span>Tem uma</span><span>ligação <em>mágica</em></span><span>para atender.</span></h1>
+          <p>Ele sabe o nome. Tem uma história para contar.<br>O próximo “alô” pode ser o do seu filho.</p>
+          <div class="actions"><button class="primary" id="preview" type="button"><svg aria-hidden="true"><use href="#receiver"/></svg>Experimentar a chamada</button><a class="secondary" href="#planos">Escolher a surpresa</a></div>
+          <p class="hero-note">Uma mensagem personalizada do Papai Noel, a partir de R$ 19,90.</p>
+        </div>
+        <div class="art" id="demo">
+          <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+          <div class="floating-message"><span class="tiny-phone" aria-hidden="true">☎</span><span><strong>Papai Noel está ligando</strong><small>Essa chamada é para o Renato.</small></span></div>
+          <div id="phone-slot">
+            <div class="phone" data-state="ring">
+            <img src="noel.webp" alt="Papai Noel olhando para a câmera" class="portrait"><div class="shade"></div><div class="marca-passando" id="marca" aria-hidden="true" hidden><span>ALÔ, NOEL! · TESTE<br>alomagico.com.br</span></div><div class="tag-teste" id="tag-teste" hidden><b>TESTE</b><span>Isto é só uma amostra. A chamada de verdade é bem mais longa, com o nome e a história do seu filho.</span></div><div class="me-pip" id="me-pip" hidden><video id="me-cam" playsinline muted autoplay></video><span>Você</span></div><div class="perm" id="perm" hidden><span class="perm-ico" aria-hidden="true">📷</span><strong>Quer uma chamada mais real?</strong><p>Toque em <b>Permitir</b> para você aparecer na chamada junto com o Papai Noel.</p><small>Se não permitir, aparece só o Papai Noel. A câmera fica só no seu aparelho.</small><button type="button" id="perm-ok">Permitir</button><button type="button" id="perm-no" class="perm-no">Agora não</button></div>
+              <div class="island" aria-hidden="true"></div>
+              <div class="phone-top"><span class="call-label" id="status" aria-live="polite">CHAMADA DE VÍDEO</span><strong>Papai Noel</strong><small id="call-info">chamando o Renato…</small></div>
+              <p class="line" id="line" aria-live="polite" hidden></p>
+              <div class="controls"><div class="keys" id="keys">
+                <button type="button" id="decline"><span class="key red"><svg aria-hidden="true"><use href="#receiver"/></svg></span>Recusar</button>
+                <button type="button" id="answer"><span class="key green"><svg aria-hidden="true"><use href="#receiver"/></svg></span>Atender</button>
+              </div><div id="call-actions" hidden><button type="button" id="change"></button></div></div>
+              <div class="home-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+          <span class="demo-caption">Toque no verde. A surpresa começa aqui.</span>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#como"><span aria-hidden="true"></span>Descubra a chamada</a>
+    </section>
+    <section class="process" id="como" aria-labelledby="how-title">
+      <div class="shell how">
+        <div class="section-intro reveal"><h2 id="how-title">Um link.<br>Um <em>“é pra mim?”</em><br>Um Natal para lembrar.</h2></div>
+        <div class="steps">
+          <article class="step reveal"><span class="step-symbol" aria-hidden="true">✧</span><div><h3>Você conta. Ele prepara.</h3><p>Escolha o plano e o nome da criança. Para uma mensagem especial, conte também uma conquista, um apelido ou uma história da família.</p></div></article>
+          <article class="step reveal"><span class="step-symbol" aria-hidden="true">✉</span><div><h3>A chamada chega por um link.</h3><p>O vídeo pronto ganha um endereço próprio. Guarde, abra outra vez e compartilhe com quem vai viver esse momento.</p></div></article>
+          <article class="step reveal"><span class="step-symbol" aria-hidden="true">☎</span><div><h3>Entregue o celular. Deixe atender.</h3><p>O Papai Noel chama pelo nome. Na chamada final, com sua autorização, a criança também se vê no cantinho da tela.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="plans" id="planos" aria-labelledby="plans-title">
+      <div class="shell">
+        <div class="plans-heading reveal"><h2 id="plans-title">Quanto cabe<br>em um <em>alô?</em></h2><p>Escolha o que o Papai Noel vai contar.</p></div>
+        <div class="plan-grid">
+          <article class="plan reveal"><div class="plan-top"><svg aria-hidden="true"><use href="#star"/></svg><h3>Pelo nome</h3></div><p>O primeiro “alô” já é especial. O Papai Noel chama a criança pelo nome em uma mensagem de Natal.</p><div class="price">R$ <strong>19,90</strong></div><ul><li>Nome falado pelo Papai Noel</li><li>História de Natal padrão</li><li>Link só seu: atenda quantas vezes quiser</li></ul><div class="plan-actions"><a class="primary plan-cta" href="/pedido?plano=nome">Escolher este plano</a><button class="plan-demo" type="button">Ver uma prévia</button></div></article>
+          <article class="plan family reveal"><div class="plan-top"><svg aria-hidden="true"><use href="#star"/></svg><h3>Do seu jeito</h3></div><p>Aquela história que só vocês conhecem, agora na conversa com o Papai Noel.</p><div class="price">R$ <strong>49,90</strong></div><ul><li>Nome falado pelo Papai Noel</li><li>Mensagem com detalhes da família</li><li>Link só seu: atenda quantas vezes quiser</li></ul><div class="plan-actions"><a class="primary plan-cta" href="/pedido?plano=familia">Escolher este plano</a><button class="plan-demo" type="button">Ver uma prévia</button></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="last-call"><div class="shell reveal"><p>Tem alguém esperando<br>do outro lado.</p><button class="primary open-demo" type="button"><svg aria-hidden="true"><use href="#receiver"/></svg>Atender o Papai Noel</button><a class="secondary last-order" href="/pedido">Fazer o pedido</a></div></section>
+  </main>
+  <footer><div class="shell"><a class="brand" href="#inicio">Alô, Noel!</a><span>Uma surpresa de Natal, pelo nome.</span><a href="#inicio">Voltar ao início</a></div></footer>
+  <dialog id="stage" aria-label="Prévia da chamada do Papai Noel" aria-describedby="disclosure"><div class="stage-inner"><button id="close" type="button" aria-label="Fechar prévia">×</button><div id="stage-phone"></div><p id="disclosure">Exemplo de chamada feita para o Renato. Se você permitir, sua câmera aparece só no seu aparelho e nada é gravado.</p></div></dialog>
+</body>
+</html>
